@@ -73,7 +73,7 @@ export function GuestRsvpButtons({ eventId, currentStatus: initialStatus }: Gues
 
     const result = await setGuestRsvp(eventId, name.trim(), status, guestToken ?? undefined);
     if (result.success) {
-      setCurrentStatus(status);
+      setCurrentStatus(result.status);
       setGuestToken(result.guestToken);
       setToast("Response updated");
       setTimeout(() => setToast(null), 2000);
