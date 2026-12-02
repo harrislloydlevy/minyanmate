@@ -71,6 +71,13 @@
       "when": 1793243742753,
       "tag": "0009_nostalgic_dracula",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1793146651842,
+      "tag": "0010_many_marauders",
+      "breakpoints": true
     }
   ]
 }

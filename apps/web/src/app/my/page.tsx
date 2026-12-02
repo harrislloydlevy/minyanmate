@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { asc, inArray } from "drizzle-orm";
+import { asc, eq, inArray } from "drizzle-orm";
 import { cookies, headers } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CalendarPlus, UsersRound } from "lucide-react";
-import { groups } from "@minyanmate/db/schema";
+import { groups, users } from "@minyanmate/db/schema";
 import { SignOutButton } from "./sign-out-button";
+import { SimpleHome } from "./simple-home";
 import { ProfileForm } from "./profile-form";
 import { BecomeRegular } from "@/components/become-regular";
 import { EventCard } from "@/components/event-card";
@@ -51,11 +52,57 @@ export default async function MyPage() {
         })
       : [];
 
-  // Cancelled events stay off My Minyans; they remain visible on the group page.
-  // The feed is intentionally short: the next three minyans only.
   const visibleEvents = myEvents
     .filter((summary) => summary.event.status !== "cancelled")
     .slice(0, 3);
+
+  // Assisted setup users get the simplified home screen.
+  if (session) {
+    const [user] = await db
+      .select({ invitedById: users.invitedById })
+      .from(users)
+      .where(eq(users.id, session.user.id))
+      .limit(1);
+    if (user?.invitedById) {
+      const nextEvent = visibleEvents[0];
+      return (
+        <div className="flex min-h-svh flex-col">
+          <GuestMerge />
+          <header className="flex h-16 items-center justify-between">
+            <SiteLogo />
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <SignOutButton />
+            </div>
+          </header>
+          <main className="flex flex-1 flex-col">
+            {nextEvent ? (
+              <SimpleHome
+                eventId={nextEvent.event.id}
+                eventTitle={nextEvent.event.title}
+                eventDate={nextEvent.event.date}
+                eventTime={nextEvent.event.startsAt}
+                location={nextEvent.event.locationText}
+                currentStatus={nextEvent.userRsvp}
+              />
+            ) : (
+              <div className="flex flex-1 flex-col items-center justify-center gap-4 px-4 text-center">
+                <div className="space-y-2">
+                  <h1 className="text-2xl font-bold tracking-tight">No upcoming events</h1>
+                  <p className="text-muted-foreground">
+                    When a minyan is scheduled, it will appear here.
+                  </p>
+                </div>
+              </div>
+            )}
+          </main>
+        </div>
+      );
+    }
+  }
+
+  // Cancelled events stay off My Minyans; they remain visible on the group page.
+  // The feed is intentionally short: the next three minyans only.
 
   const oneOffEvents = visibleEvents.filter((summary) => !summary.event.groupId);
 
