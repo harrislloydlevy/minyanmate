@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "e998f582-3940-4325-8f2d-4fa9a5ed4801",
+  "id": "02e1f285-bcde-4408-96de-7988c568047d",
   "prevId": "bda67ef1-fcae-4899-840d-c979f0f8c83e",
   "tables": {
     "accounts": {
@@ -106,84 +106,6 @@
         "accounts_user_id_users_id_fk": {
           "name": "accounts_user_id_users_id_fk",
           "tableFrom": "accounts",
-          "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "checkConstraints": {}
-    },
-    "daily_attendance": {
-      "name": "daily_attendance",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "user_id": {
-          "name": "user_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "date": {
-          "name": "date",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "attended": {
-          "name": "attended",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": "(unixepoch())"
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": "(unixepoch())"
-        }
-      },
-      "indexes": {
-        "daily_attendance_user_date_uq": {
-          "name": "daily_attendance_user_date_uq",
-          "columns": [
-            "user_id",
-            "date"
-          ],
-          "isUnique": true
-        }
-      },
-      "foreignKeys": {
-        "daily_attendance_user_id_users_id_fk": {
-          "name": "daily_attendance_user_id_users_id_fk",
-          "tableFrom": "daily_attendance",
           "tableTo": "users",
           "columnsFrom": [
             "user_id"
@@ -895,89 +817,6 @@
       "uniqueConstraints": {},
       "checkConstraints": {}
     },
-    "minyan_followers": {
-      "name": "minyan_followers",
-      "columns": {
-        "minyan_id": {
-          "name": "minyan_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "user_id": {
-          "name": "user_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "notify_quorum": {
-          "name": "notify_quorum",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": true
-        },
-        "notify_reminders": {
-          "name": "notify_reminders",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": "(unixepoch())"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "minyan_followers_minyan_id_minyans_id_fk": {
-          "name": "minyan_followers_minyan_id_minyans_id_fk",
-          "tableFrom": "minyan_followers",
-          "tableTo": "minyans",
-          "columnsFrom": [
-            "minyan_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "minyan_followers_user_id_users_id_fk": {
-          "name": "minyan_followers_user_id_users_id_fk",
-          "tableFrom": "minyan_followers",
-          "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "minyan_followers_minyan_id_user_id_pk": {
-          "columns": [
-            "minyan_id",
-            "user_id"
-          ],
-          "name": "minyan_followers_minyan_id_user_id_pk"
-        }
-      },
-      "uniqueConstraints": {},
-      "checkConstraints": {}
-    },
     "minyans": {
       "name": "minyans",
       "columns": {
@@ -1362,20 +1201,6 @@
           "autoincrement": false,
           "default": "'user'"
         },
-        "invited_by_id": {
-          "name": "invited_by_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "preferred_contact_method": {
-          "name": "preferred_contact_method",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
         "created_at": {
           "name": "created_at",
           "type": "integer",
@@ -1409,21 +1234,7 @@
           "isUnique": true
         }
       },
-      "foreignKeys": {
-        "users_invited_by_id_users_id_fk": {
-          "name": "users_invited_by_id_users_id_fk",
-          "tableFrom": "users",
-          "tableTo": "users",
-          "columnsFrom": [
-            "invited_by_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "checkConstraints": {}

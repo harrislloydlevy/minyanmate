@@ -35,7 +35,8 @@ Provide a simplified home screen for assisted setup with two large buttons for R
 - May need to detect assisted setup state
 - Help connection depends on setup metadata
 
-### Follow-up (2026-10-27): <topic>
-- weekly attendance grid (outstanding)
-- help-contact flow (outstanding)
-- any DB migration (outstanding)
+### Follow-up (2026-12-02): merge with main + migration renumber
+- Merged `origin/main` (c6d0486) into `feature/44-simple-rsvp-home` with a merge commit.
+- Resolved `/my` conflict by preserving both intents: assisted-setup users (`users.invitedById` set) see `SimpleHome`; all other users see main's groups-dashboard `/my`.
+- Migration collision handled: main's `0009_nostalgic_dracula.sql` kept as 0009; branch migration renumbered to `0010_many_marauders.sql` with `meta/0010_snapshot.json` (`prevId` = main 0009 snapshot id `02e1f285-bcde-4408-96de-7988c568047d`) and `_journal.json` updated with idx 10 entry.
+- Verification: `pnpm typecheck && pnpm test && pnpm build` (see report).
