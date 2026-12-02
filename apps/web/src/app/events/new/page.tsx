@@ -51,7 +51,7 @@ export default async function NewEventPage({
 
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="flex h-16 items-center justify-between">
+      <header className="flex min-h-16 items-center justify-between">
         <SiteLogo />
         <div className="flex items-center gap-2">
           <ThemeToggle />

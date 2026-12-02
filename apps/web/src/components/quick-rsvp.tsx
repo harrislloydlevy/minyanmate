@@ -74,7 +74,7 @@ export function QuickRsvp({ eventId, currentStatus }: QuickRsvpProps) {
             aria-label={option.label}
             title={option.label}
             className={cn(
-              "inline-flex h-6 items-center gap-1 rounded-full border px-2 text-[10px] font-medium transition-all",
+              "inline-flex min-h-6 items-center gap-1 rounded-full border px-2 text-[0.625rem] font-medium transition-all",
               selected
                 ? option.active
                 : "text-muted-foreground border-border bg-background opacity-45 hover:opacity-100",
@@ -90,7 +90,7 @@ export function QuickRsvp({ eventId, currentStatus }: QuickRsvpProps) {
         <span
           role="status"
           aria-live="polite"
-          className="text-destructive absolute -top-4 right-0 text-[10px] whitespace-nowrap"
+          className="text-destructive absolute -top-4 right-0 text-[0.625rem]"
         >
           {error}
         </span>

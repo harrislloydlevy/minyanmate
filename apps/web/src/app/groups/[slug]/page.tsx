@@ -81,7 +81,7 @@ export default async function GroupDetailPage({
   if (!group) {
     return (
       <div className="flex min-h-svh flex-col">
-        <header className="flex h-16 items-center justify-between">
+        <header className="flex min-h-16 items-center justify-between">
           <SiteLogo />
           <ThemeToggle />
         </header>
@@ -197,7 +197,7 @@ export default async function GroupDetailPage({
 
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="flex h-16 items-center justify-between">
+      <header className="flex min-h-16 items-center justify-between">
         <SiteLogo />
         <ThemeToggle />
       </header>

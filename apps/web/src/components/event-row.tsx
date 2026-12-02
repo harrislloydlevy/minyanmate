@@ -33,12 +33,12 @@ export function EventRow({ summary, showQuickRsvp = false, compact = false }: Ev
           </span>
         )}
         {event.status === "cancelled" && (
-          <span className="bg-destructive/10 text-destructive rounded-full px-2 py-0.5 text-[10px] font-medium">
+          <span className="bg-destructive/10 text-destructive rounded-full px-2 py-0.5 text-[0.625rem] font-medium">
             Cancelled
           </span>
         )}
         <div className="ml-auto flex shrink-0 items-center gap-2">
-          <span className="text-muted-foreground hidden items-center gap-2 text-[11px] sm:flex">
+          <span className="text-muted-foreground hidden items-center gap-2 text-[0.6875rem] sm:flex">
             <span className="text-green-600 dark:text-green-400">{counts.in} in</span>
             {counts.maybe > 0 && (
               <span className="text-amber-600 dark:text-amber-400">{counts.maybe} maybe</span>
