@@ -35,6 +35,7 @@ import type { RsvpStatus } from "@/lib/actions/rsvp";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { displayName } from "@/lib/display-name";
+import { getPhoneMaskSecret, maskPhoneNumber } from "@/lib/phone-mask";
 
 export const metadata: Metadata = {
   title: "Event details",
@@ -136,6 +137,7 @@ export default async function EventDetailPage({
       status: rsvps.status,
       userId: rsvps.userId,
       userName: users.name,
+      userPhoneNumber: users.phoneNumber,
     })
     .from(rsvps)
     .leftJoin(users, eq(rsvps.userId, users.id))
@@ -205,18 +207,29 @@ export default async function EventDetailPage({
     name: string;
     status: RsvpStatus;
     isGuest: boolean;
+    /** Masked phone token for non-organisers; null when not shown. */
+    maskedPhone: string | null;
   };
+
+  const shouldMaskPhones =
+    !isOwner && rsvpRows.some((r) => r.userPhoneNumber);
+  const phoneMaskSecret = shouldMaskPhones ? getPhoneMaskSecret() : null;
 
   const allRsvps: RsvpDisplay[] = [
     ...rsvpRows.map((r) => ({
       name: displayName(r.userName),
       status: r.status,
       isGuest: false,
+      maskedPhone:
+        phoneMaskSecret && r.userPhoneNumber
+          ? maskPhoneNumber(r.userPhoneNumber, event.id, phoneMaskSecret)
+          : null,
     })),
     ...guestRows.map((r) => ({
       name: displayName(r.name, "Guest"),
       status: r.status,
       isGuest: true,
+      maskedPhone: null,
     })),
   ];
 
@@ -381,6 +394,11 @@ export default async function EventDetailPage({
                       >
                         {r.name}
                       </span>
+                      {r.maskedPhone && (
+                        <span className="text-muted-foreground text-xs">
+                          {r.maskedPhone}
+                        </span>
+                      )}
                       {r.isGuest && (
                         <span className="text-muted-foreground text-xs">
                           (guest)
